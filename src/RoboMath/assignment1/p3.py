@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
 """
 Script: p3.py
 Purpose: Solve linear systems A x = b using SVD and pseudoinverse.
@@ -11,14 +10,16 @@ Purpose: Solve linear systems A x = b using SVD and pseudoinverse.
 Usage examples:
     # Run built-in examples
     python p3.py --example a
-    python p3.py --example b  
+    python p3.py --example b
     python p3.py --example c
 """
 
 import argparse
+
 import numpy as np
 
-def svd_pinv_solution(A: np.ndarray, b: np.ndarray, rtol: float = None):
+
+def svd_pinv_solution(A: np.ndarray, b: np.ndarray, rtol: float | None = None):
     """Compute pseudoinverse solution and analysis via SVD."""
     A = np.asarray(A, dtype=float)
     b = np.asarray(b, dtype=float).reshape(-1)
@@ -45,31 +46,35 @@ def svd_pinv_solution(A: np.ndarray, b: np.ndarray, rtol: float = None):
     return x_svd, S, rank, nullity, residual_norm
 
 
-def main():
+def main() -> None:
+    """Main function to solve linear systems using SVD and pseudoinverse."""
     parser = argparse.ArgumentParser(description="Solve A x = b using SVD.")
-    parser.add_argument("--example", choices=["a", "b", "c"], help="Run built-in example (a|b|c).")
-    parser.add_argument("--shape", nargs=2, type=int, metavar=("m", "n"),
-                        help="Shape of A for custom input.")
-    parser.add_argument("--A", nargs="+", type=float, help="Entries of A in row-major order.")
+    parser.add_argument(
+        "--example", choices=["a", "b", "c"], help="Run built-in example (a|b|c)."
+    )
+    parser.add_argument(
+        "--shape",
+        nargs=2,
+        type=int,
+        metavar=("m", "n"),
+        help="Shape of A for custom input.",
+    )
+    parser.add_argument(
+        "--A", nargs="+", type=float, help="Entries of A in row-major order."
+    )
     parser.add_argument("--b", nargs="+", type=float, help="Entries of b (length m).")
     parser.add_argument("--precision", type=int, default=6, help="Printing precision.")
     args = parser.parse_args()
 
     if args.example:
         if args.example == "a":
-            A = np.array([[10, -10, 0],
-                          [0, -4, 2],
-                          [2, 0, -5]], float)
+            A = np.array([[10, -10, 0], [0, -4, 2], [2, 0, -5]], float)
             b = np.array([10, 2, 13], float)
         elif args.example == "b":
-            A = np.array([[1, 1, 1],
-                          [10, 2, 9],
-                          [8, 0, 7]], float)
+            A = np.array([[1, 1, 1], [10, 2, 9], [8, 0, 7]], float)
             b = np.array([1, 3, 1], float)
         else:  # "c"
-            A = np.array([[1, 1, 1],
-                          [10, 2, 9],
-                          [8, 0, 7]], float)
+            A = np.array([[1, 1, 1], [10, 2, 9], [8, 0, 7]], float)
             b = np.array([3, 2, 2], float)
     else:
         if args.shape is None or args.A is None or args.b is None:

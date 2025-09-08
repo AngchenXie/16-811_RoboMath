@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
 """
 Script: p2.py
 Purpose: Perform Singular Value Decomposition (SVD) on a given matrix.
@@ -13,9 +12,9 @@ Usage example:
 
 import numpy as np
 
-def perform_svd(matrix):
-    """
-    Perform SVD on the given matrix and print the results.
+
+def perform_svd(matrix: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Perform SVD on the given matrix and print the results.
 
     Parameters
     ----------
@@ -40,7 +39,7 @@ def perform_svd(matrix):
     np.fill_diagonal(Sigma, S)
 
     # Compute reconstruction error (Frobenius norm)
-    recon_error = np.linalg.norm(matrix - U @ Sigma @ Vt, ord='fro')
+    recon_error = np.linalg.norm(matrix - U @ Sigma @ Vt, ord="fro")
 
     # Print results
     print("=" * 60)
@@ -56,19 +55,14 @@ def perform_svd(matrix):
 
 if __name__ == "__main__":
     # Example matrices from the assignment
-    A1 = np.array([[10, -10, 0],
-                   [0, -4, 2],
-                   [2, 0, -5]], dtype=float)
+    A1 = np.array([[10, -10, 0], [0, -4, 2], [2, 0, -5]], dtype=float)
 
-    A2 = np.array([[5, -5, 0, 0],
-                   [5,  5, 5, 0],
-                   [0, -1, 4, 1],
-                   [0,  4, -1, 2],
-                   [0,  0, 2, 1]], dtype=float)
+    A2 = np.array(
+        [[5, -5, 0, 0], [5, 5, 5, 0], [0, -1, 4, 1], [0, 4, -1, 2], [0, 0, 2, 1]],
+        dtype=float,
+    )
 
-    A3 = np.array([[1, 1, 1],
-                   [10, 2, 9],
-                   [8, 0, 7]], dtype=float)
+    A3 = np.array([[1, 1, 1], [10, 2, 9], [8, 0, 7]], dtype=float)
 
     # Perform SVD on the three matrices
     perform_svd(A1)
