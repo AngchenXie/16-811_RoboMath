@@ -50,7 +50,13 @@ wrap-descriptions = 88
 strict_equality = true
 disallow_untyped_calls = true
 warn_unreachable = true
-exclude = ["venv/*", ".venv/*"]
+exclude = [
+    "venv/.*",
+    ".venv/.*",
+    "assigment/.*",
+    "src/RoboMath/assignment1/.*",
+    "src/RoboMath/assignment2/.*",
+]
 
 [[tool.mypy.overrides]]
 module = [
